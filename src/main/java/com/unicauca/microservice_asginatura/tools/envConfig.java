@@ -3,6 +3,7 @@ package com.unicauca.microservice_asginatura.tools;
 import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.context.annotation.Configuration;
 
+
 @Configuration
 public class envConfig {
     static {
@@ -11,8 +12,9 @@ public class envConfig {
         System.out.println("Using dotenv path: " + projectRoot);
 
         // Configurar dotenv para cargar las variables desde el archivo .env
-        Dotenv dotenv = Dotenv.configure()
+              Dotenv dotenv = Dotenv.configure()
                 .directory(projectRoot)
+                .ignoreIfMissing()
                 .load();
 
         // Registrar cada variable como una propiedad del sistema
@@ -21,3 +23,4 @@ public class envConfig {
         );
     }
 }
+
